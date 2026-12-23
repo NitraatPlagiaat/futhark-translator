@@ -1,5 +1,6 @@
 package controllers
 import org.example.models.mapping.checkWritingRules
+import org.example.controllers.getLetterFromRune
 
 var skipLetter = false
 
@@ -8,7 +9,7 @@ get input sentence and check the writing rules
 based on what comes before and after the current letter
 return the converted rune sentence
  */
-fun input(text: String): String {
+fun romanInput(text: String): String {
     var futharkConversion = ""
     for (letter in text.indices) {
         if (skipLetter){
@@ -26,4 +27,19 @@ fun input(text: String): String {
         }
     }
     return futharkConversion
+}
+
+/*
+Get input sentence which is written in runes
+and return the conversion from runes to roman alphabet
+ */
+fun runeInput(text: String): String {
+    var alphabetConversion = ""
+    for (rune in text) {
+        if (rune == ' ') {
+            alphabetConversion += " "
+        }
+        alphabetConversion += getLetterFromRune(rune)
+    }
+    return alphabetConversion
 }

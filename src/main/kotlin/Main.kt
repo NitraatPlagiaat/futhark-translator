@@ -1,6 +1,7 @@
 package org.example
 import org.example.models.mapping.printFuthark
-import controllers.input
+import controllers.romanInput
+import controllers.runeInput
 import java.lang.NumberFormatException
 import kotlin.system.exitProcess
 
@@ -15,9 +16,10 @@ fun main() {
 
         print("""Make a choice:
             |1: Convert from alphabet to runes (Elder Futhark)
-            |2: Show the Elder Futhark runes
-            |3: About
-            |4: Exit program
+            |2: Convert from runes (Elder Futhark) to alphabet
+            |3: Show the Elder Futhark runes
+            |4: About
+            |5: Exit program
             |
         """.trimMargin())
         print("Enter your choice: ")
@@ -30,9 +32,10 @@ fun main() {
 
         when (choice) {
             1 -> alphabetToRunes()
-            2 -> printFuthark()
-            3 -> about()
-            4 -> exitProcess(0)
+            2 -> runesToAlphabet()
+            3 -> printFuthark()
+            4 -> about()
+            5 -> exitProcess(0)
             else -> print("You didn't type in a number\n\n")
         }
     }
@@ -48,7 +51,21 @@ fun alphabetToRunes() {
 
         if (text == "~") { break }
 
-        println(input(text.lowercase()))
+        println(romanInput(text.lowercase()))
+    }
+}
+
+//Start the rnues to alphabet converter
+fun runesToAlphabet() {
+    print("You are now converting runes to alphabet. To go back to the main menu, type ~\n")
+    while (true) {
+        print("Paste runic text to convert back to alphabet: ")
+
+        val text: String = readln()
+
+        if (text == "~") { break }
+
+        println(runeInput(text))
     }
 }
 

@@ -1,4 +1,5 @@
-import controllers.input
+import controllers.romanInput
+import controllers.runeInput
 import controllers.skipLetter
 import org.example.models.mapping.getCorrespondingRune
 import org.example.models.mapping.getRune
@@ -11,7 +12,7 @@ class UnitTest {
     fun `test input for correct output`() {
         val phrase = "kale koppen met een muis"
 
-        val result = input(phrase)
+        val result = romanInput(phrase)
 
         assertEquals("ᚲᚨᛚᛖ ᚲᛟᛈᛈᛖᚾ ᛗᛖᛏ ᛖᚾ ᛗᚢᛁᛊ", result)
     }
@@ -21,8 +22,8 @@ class UnitTest {
         val phrase1 = "een"
         val phrase2 = "aan"
 
-        val result1 = input(phrase1)
-        val result2 = input(phrase2)
+        val result1 = romanInput(phrase1)
+        val result2 = romanInput(phrase2)
 
         assertEquals("ᛖᚾ", result1)
         assertEquals("ᚨᚾ", result2)
@@ -46,5 +47,20 @@ class UnitTest {
         skipLetter = false
         assertEquals('ᛈ', getCorrespondingRune(word1, 2))
         assertNull(getCorrespondingRune(word2, 5))
+    }
+
+    @Test
+    fun `test converting hello midgard from runes to alphabet`() {
+        assertEquals("hello midgard", runeInput("ᚺᛖᛚᛚᛟ ᛗᛁᛞᚷᚨᚱᛞ"))
+    }
+
+    @Test
+    fun `test converting mother from runes to alphabet` () {
+        assertEquals("mother", runeInput("ᛗᛟᚦᛖᚱ"))
+    }
+
+    @Test
+    fun `test converting dingen from runes to alphabet` () {
+        assertEquals("dingen", runeInput("ᛞᛁᛜᛖᚾ"))
     }
 }
