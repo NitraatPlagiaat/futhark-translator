@@ -1,6 +1,41 @@
 package org.example.controllers
 import org.example.models.mapping.elderFutharkRunes
 import org.example.models.mapping.romanToFuthark
+import controllers.runeInput
+
+val odinNames: String =
+    """Fimbulthulur
+    Fjoelnir
+    Udhur
+    Ulfroegni
+    Thekur
+    Thudur
+    Onski
+    Ofnir
+    Rognir
+    Raudhir
+    Grimnir
+    Goendlir
+    Hlefreyr
+    Hangatyr
+    Njolstapi
+    Naudhvindir
+    Jolfudhr
+    Jafnhaur
+    Atridhir
+    Alfadhir
+    Sidgrani
+    Sigfadhir
+    Dughirgjafi
+    Dresvarpir
+    Bileygur
+    Biflidhi
+    Margvisir
+    Midhvitnis
+    Longdungr
+    Launhirdir
+    Yggr
+    Yungir"""
 
 //Get the letter from the corresponding rune
 fun getLetterFromRune(value: Char): String {
